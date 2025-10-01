@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tucky On Vibe - Unreleased Collection</title>
+    <!-- Load Tailwind CSS for fast, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GRAFFITI Vibe Fonts: Bangers (for titles) and Rajdhani (for modern body text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom dynamic and bold font for titles - GRAFFITI/STREET ART VIBE */
+        .font-vibe-title {
+            font-family: 'Bangers', cursive; /* Strong, spray-paint/comic style font */
+            /* Graffiti Outline Effect (Black inner, Blue outer glow on White BG) */
+            text-shadow: 
+                -1px -1px 0 #000, 
+                1px -1px 0 #000, 
+                -1px 1px 0 #000, 
+                1px 1px 0 #000,
+                0 0 10px rgba(0, 0, 255, 0.7); /* Subtle Blue Neon Glow */
+            line-height: 1; /* Tighten line height for graffiti look */
+        }
+        
+        /* Default clean and bold font for body and buttons */
+        body {
+            font-family: 'Rajdhani', sans-serif; /* Semi-sans serif, bold, modern, and readable */
+            background-color: #f0f4f8; /* Very light blue/off-white background */
+            color: #1a1a1a; /* Dark text for contrast */
+        }
+
+        .card-glow {
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow on light background */
+            border: 4px solid #0000ff; /* Thicker blue border */
+            border-radius: 16px; 
+            background-color: #ffffff; /* White card background */
+        }
+        
+        .card-glow:hover {
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 15px 30px rgba(0, 0, 255, 0.3), 0 0 20px rgba(0, 0, 255, 0.5); /* Stronger blue glow on hover */
+        }
+
+        /* Styling for the Countdown Timer */
+        /* Updated to match the COMING SOON text styling */
+        .countdown-segment {
+            background-color: #ffffff; /* White background */
+            border: 4px solid #000; /* Black border for strong outline */
+            color: #0000ff; /* Blue text color */
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 255, 0.5); /* Blue glow */
+            min-width: 80px;
+            margin: 0 0.5rem;
+        }
+
+        /* Styling for the numbers to use the same shadow effect as the titles */
+        .countdown-number {
+            font-family: 'Bangers', cursive;
+            text-shadow: 
+                -1px -1px 0 #000, 
+                1px -1px 0 #000, 
+                -1px 1px 0 #000, 
+                1px 1px 0 #000; /* Explicit Black Outline */
+            line-height: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="min-h-screen flex flex-col">
+        <!-- HEADER / NAVIGATION -->
+        <header class="bg-blue-600 p-4 border-b-8 border-white shadow-xl">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <!-- TUCKY ON VIBE Title (White text with BLACK border) -->
+                <h1 class="font-vibe-title text-4xl md:text-6xl text-white tracking-widest" style="text-shadow: 
+                    -2px -2px 0 #000, 
+                    2px -2px 0 #000, 
+                    -2px 2px 0 #000, 
+                    2px 2px 0 #000; /* Explicit Black Border/Outline */
+                ">
+                    TUCKY ON VIBE
+                </h1>
+                <nav class="hidden sm:block">
+                    <a href="#gallery" class="text-white hover:text-blue-200 transition duration-300 font-bold mx-3 tracking-wider text-lg">GALLERY</a>
+                    <a href="#about" class="text-white hover:text-blue-200 transition duration-300 font-bold mx-3 tracking-wider text-lg">ABOUT</a>
+                    <!-- Removed: CONNECT WALLET Button -->
+                </nav>
+                <!-- Mobile Menu Button (Optional) -->
+                <button class="sm:hidden text-white">
+                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT - HERO SECTION -->
+        <main class="flex-grow pt-10 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- COMING SOON Title (Blue text with BLACK border) -->
+                <h2 class="text-7xl md:text-9xl font-vibe-title text-blue-600 mb-4" style="text-shadow: 
+                    -2px -2px 0 #000, 
+                    2px -2px 0 #000, 
+                    -2px 2px 0 #000, 
+                    2px 2px 0 #000,
+                    0 0 10px rgba(0, 0, 0, 0.5); /* Black shadow/glow */
+                ">
+                    COMING SOON
+                </h2>
+                
+                <!-- COUNTDOWN TIMER CONTAINER -->
+                <div id="countdown-timer" class="flex justify-center items-center space-x-2 md:space-x-4 mb-12">
+                    <!-- Timer segments will be injected here by JavaScript -->
+                    <div class="countdown-segment">
+                        <div id="days" class="text-4xl md:text-6xl font-extrabold countdown-number text-blue-600">00</div>
+                        <div class="text-sm md:text-lg font-bold tracking-wider uppercase">Days</div>
+                    </div>
+                    <div class="countdown-segment">
+                        <div id="hours" class="text-4xl md:text-6xl font-extrabold countdown-number text-blue-600">00</div>
+                        <div class="text-sm md:text-lg font-bold tracking-wider uppercase">Hours</div>
+                    </div>
+                    <div class="countdown-segment">
+                        <div id="minutes" class="text-4xl md:text-6xl font-extrabold countdown-number text-blue-600">00</div>
+                        <div class="text-sm md:text-lg font-bold tracking-wider uppercase">Minutes</div>
+                    </div>
+                    <div class="countdown-segment">
+                        <div id="seconds" class="text-4xl md:text-6xl font-extrabold countdown-number text-blue-600">00</div>
+                        <div class="text-sm md:text-lg font-bold tracking-wider uppercase">Seconds</div>
+                    </div>
+                </div>
+                <!-- END COUNTDOWN TIMER CONTAINER -->
+
+                <p class="text-xl md:text-3xl text-gray-800 font-medium mb-12 tracking-wide">
+                    "TUCKY ON VIBE" — This upcoming NFT collection is ready to rock TUCKY!
+                    <br><span class="text-sm text-blue-600">(Launch Time: Today at 14:00:00 UTC)</span>
+                </p>
+
+                <!-- GALLERY SECTION -->
+                <section id="gallery">
+                    <div id="nft-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- NFT 1: Mythic (Using file 3.jpg) -->
+                        <div class="card-glow p-4">
+                            <img src="https://cdn.discordapp.com/attachments/1421474185686810787/1422888278058864713/3.png?ex=68de4f79&is=68dcfdf9&hm=de2d7cc4b2ee212b37d4e060eb9e1abda7da7868b8cfc978bdf62fb7995e2315&" alt="Tucky On Vibe - Mythic" class="w-full h-auto object-cover rounded-lg mb-4 transform hover:scale-105 transition duration-500">
+                            <h3 class="text-4xl font-bold text-blue-600 font-vibe-title tracking-wider">#001 | MYTHIC</h3>
+                            <p class="text-xl text-gray-700 mt-1 mb-3 tracking-wide">ATM Tucky</p>
+                            <!-- Status Button (White Text on Blue Background) -->
+                            <div class="bg-blue-600 text-white font-extrabold py-2 px-4 rounded-full text-sm tracking-widest uppercase">
+                                COMING SOON
+                            </div>
+                        </div>
+
+                        <!-- NFT 2: Legends (Using file 4.jpg) -->
+                        <div class="card-glow p-4">
+                            <img src="https://media.discordapp.net/attachments/1421474185686810787/1422888278662578176/4.png?ex=68de4f79&is=68dcfdf9&hm=846ac7a389ea2e589ec6e2dcd4c92236dc856e96f384bfddbf5a24a3f7d4e55f&=&format=webp&quality=lossless&width=611&height=864" alt="Tucky On Vibe - Legends" class="w-full h-auto object-cover rounded-lg mb-4 transform hover:scale-105 transition duration-500">
+                            <h3 class="text-4xl font-bold text-blue-600 font-vibe-title tracking-wider">#002 | LEGENDS</h3>
+                            <p class="text-xl text-gray-700 mt-1 mb-3 tracking-wide">Arabian Tucky</p>
+                            <div class="bg-blue-600 text-white font-extrabold py-2 px-4 rounded-full text-sm tracking-widest uppercase">
+                                COMING SOON
+                            </div>
+                        </div>
+
+                        <!-- NFT 3: Legends (Using file 5.jpg) -->
+                        <div class="card-glow p-4">
+                            <img src="https://media.discordapp.net/attachments/1421474185686810787/1422888279266820137/5.png?ex=68de4f79&is=68dcfdf9&hm=6f8625ba59ca42d4cd37d246f214e97387e49c215dc2bfc289c8ca1e8a6d9cc5&=&format=webp&quality=lossless&width=611&height=864" alt="Tucky On Vibe - Legends" class="w-full h-auto object-cover rounded-lg mb-4 transform hover:scale-105 transition duration-500">
+                            <h3 class="text-4xl font-bold text-blue-600 font-vibe-title tracking-wider">#003 | LEGENDS</h3>
+                            <p class="text-xl text-gray-700 mt-1 mb-3 tracking-wide">Lamborghini Tucky</p>
+                            <div class="bg-blue-600 text-white font-extrabold py-2 px-4 rounded-full text-sm tracking-widest uppercase">
+                                COMING SOON
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- END GALLERY SECTION -->
+
+                <!-- ABOUT SECTION -->
+                <section id="about" class="mt-20 pt-10 border-t-4 border-blue-600">
+                    <h2 class="text-6xl font-vibe-title text-blue-600 mb-6 tracking-wider">ABOUT THIS TUCKY</h2>
+                    <div class="max-w-4xl mx-auto text-left space-y-4 bg-white p-6 rounded-xl shadow-xl border-2 border-blue-600">
+                        <p class="text-lg text-gray-800 tracking-wide">
+                            <strong>TUCKY ON VIBE</strong> is an NFT collection dedicated to the pioneers of the crypto world. Each piece captures the essence of the <em>vibe</em> culture and the FOMO (Fear Of Missing Out) spirit that drives the market.
+                        </p>
+                        <p class="text-lg text-gray-800 tracking-wide">
+                            This collection is <strong>unreleased</strong> and will be available to purchase through <strong>Card Packs</strong> on the <strong>VIBE.MARKET</strong> platform. By exploring this gallery, you are one of the first to see an exclusive preview of the <strong>Mythic</strong> and <strong>Legends</strong> items. Get ready for the official drop date!
+                        </p>
+                    </div>
+                </section>
+                <!-- END ABOUT SECTION -->
+
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-blue-600 p-6 text-center text-white text-lg tracking-widest border-t-4 border-white">
+            &copy; 2025 TUCKY ON VIBE. ALL RIGHTS RESERVED. | "BASE ON TOP BRO"
+        </footer>
+    </div>
+
+<script>
+    // --- JAVASCRIPT FOR COUNTDOWN TIMER ---
+    
+    // Target drop time: Today, 14:00:00 UTC (equivalent to 9 PM WIB today)
+    // Using October 1, 2025 as the reference "Today" date for the Canvas environment.
+    const targetDate = new Date("October 1, 2025 14:00:00 UTC").getTime();
+    
+    // Update the countdown every 1 second
+    const countdownInterval = setInterval(function() {
+    
+        // Get today's date and time
+        const now = new Date().getTime();
+    
+        // Find the distance between now and the count down date
+        const distance = targetDate - now;
+    
+        // Time calculations for days, hours, minutes and seconds
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        // Helper function to add leading zero if number is less than 10
+        const pad = (num) => num < 10 ? '0' + num : num;
+    
+        // Output the result in elements
+        document.getElementById("days").innerHTML = pad(days);
+        document.getElementById("hours").innerHTML = pad(hours);
+        document.getElementById("minutes").innerHTML = pad(minutes);
+        document.getElementById("seconds").innerHTML = pad(seconds);
+    
+        // If the countdown is finished, write some text 
+        if (distance < 0) {
+            clearInterval(countdownInterval);
+            document.getElementById("countdown-timer").innerHTML = `
+                <div class="text-3xl md:text-5xl font-extrabold font-vibe-title text-red-600 p-4 border-4 border-red-600 rounded-lg">
+                    THE VIBE IS LIVE! GO GO GO!
+                </div>
+            `;
+            // Optional: Change the title text when time is up
+            document.querySelector('.hero h2').innerText = "LIVE NOW!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
